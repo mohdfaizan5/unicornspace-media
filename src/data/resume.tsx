@@ -3,7 +3,6 @@ import {
   Captions,
   Clapperboard,
   HomeIcon,
-  Instagram,
   Megaphone,
   Palette,
   Sparkles,
@@ -31,23 +30,67 @@ export const DATA = {
   ],
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
-    email: "likithanagaraj2004@gmail.com",
+    email: "media.unicornspace@gmail.com",
     tel: "",
     social: {
-      Instagram: {
-        name: "Instagram",
-        url: "https://www.instagram.com/colehillcapital",
-        icon: Instagram,
-        navbar: true,
-      },
       email: {
         name: "Email",
-        url: "mailto:likithanagaraj2004@gmail.com",
+        url: "mailto:media.unicornspace@gmail.com",
         icon: Icons.email,
         navbar: true,
       },
     },
   },
+  showreel: [
+    {
+      title: "Product Story — Script to Screen",
+      client: "Verseodin",
+      href: "https://verseodin.com",
+      dates: "May 2026",
+      tags: ["Brand film", "Founder-led", "Short-form"],
+      src: "https://res.cloudinary.com/izj4khik/video/upload/q_auto/v1784401400/verseodin_script-2_video_p4qsqw.mp4",
+      poster:
+        "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401400/verseodin_script-2_video_p4qsqw.jpg",
+      description:
+        "A concise brand video built to make the offer easier to understand and faster to share.",
+    },
+    {
+      title: "X Flow Integration",
+      client: "Verseodin",
+      href: "https://verseodin.com",
+      dates: "May 2026",
+      tags: ["Feature explainer", "Product story"],
+      src: "https://res.cloudinary.com/izj4khik/video/upload/q_auto/v1784401358/revision_for_x_flow_integration_zmwy1a.mp4",
+      poster:
+        "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401358/revision_for_x_flow_integration_zmwy1a.jpg",
+      description:
+        "A cleanly paced product explainer cut for prospect review and social distribution.",
+    },
+    {
+      title: "MagicBlock Partnership",
+      client: "StableCorp",
+      href: "https://mystablecorp.com",
+      dates: "May 2026",
+      tags: ["Announcement", "Social cut"],
+      src: "https://res.cloudinary.com/izj4khik/video/upload/q_auto/v1784401355/StableCorp_-_magicblock-1_waeoag.mp4",
+      poster:
+        "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401355/StableCorp_-_magicblock-1_waeoag.jpg",
+      description:
+        "A compact partnership announcement shaped for fast review and repurposing.",
+    },
+    {
+      title: "Berlin — Day One",
+      client: "StableCorp",
+      href: "https://mystablecorp.com",
+      dates: "May 2026",
+      tags: ["Event recap", "Travel edit"],
+      src: "https://res.cloudinary.com/izj4khik/video/upload/q_auto/v1784401444/berlin_trip_day_1_stablecorpwfp-reedited_kinbes.mp4",
+      poster:
+        "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401444/berlin_trip_day_1_stablecorpwfp-reedited_kinbes.jpg",
+      description:
+        "An on-the-ground event recap, re-edited for crisp pacing and mobile-first viewing.",
+    },
+  ],
   work: [
     {
       company: "Verseodin.com",
@@ -101,128 +144,15 @@ export const DATA = {
   education: [],
   projects: [
     {
-      title: "Verseodin.com - Brand Edit 01",
-      href: "https://verseodin.com",
-      dates: "Delivered May 2026",
-      active: true,
-      description:
-        "A concise brand video built to make the offer easier to understand and faster to share.",
-      technologies: ["Brand video", "Social edit", "Launch creative"],
-      links: [
-        {
-          type: "Drive",
-          href: "https://drive.google.com/file/d/1ECNOJtVuhOKbuztdTdNTg3KCjMrdyXgd/view",
-          icon: <Icons.googleDrive className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://drive.google.com/file/d/1ECNOJtVuhOKbuztdTdNTg3KCjMrdyXgd/view",
-    },
-    {
-      title: "Verseodin.com - Brand Edit 02",
-      href: "https://verseodin.com",
-      dates: "Delivered May 2026",
-      active: true,
-      description:
-        "A second delivery cut with a cleaner pace for product explanation and prospect review.",
-      technologies: ["Product story", "Video edit", "Founder-led content"],
-      links: [
-        {
-          type: "Drive",
-          href: "https://drive.google.com/file/d/1URcnq8iMxxdp2hiiBv3rv5VMhlLIyg-D/view",
-          icon: <Icons.googleDrive className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://drive.google.com/file/d/1URcnq8iMxxdp2hiiBv3rv5VMhlLIyg-D/view",
-    },
-    {
-      title: "MyStableCorp.com - Social Edit 01",
+      title: "MyStableCorp.com",
       href: "https://mystablecorp.com",
-      dates: "Delivered May 2026",
-      active: true,
-      description:
-        "A compact social video prepared for client review, distribution, and repurposing.",
-      technologies: ["Social creative", "Short-form video", "Captions"],
-      links: [
-        {
-          type: "Drive",
-          href: "https://drive.google.com/file/d/1BFN5STThdIAf6Adh9DPIf2kejddEKYKn/view",
-          icon: <Icons.googleDrive className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://drive.google.com/file/d/1BFN5STThdIAf6Adh9DPIf2kejddEKYKn/view",
-    },
-    {
-      title: "MyStableCorp.com - Social Edit 02",
-      href: "https://mystablecorp.com",
-      dates: "Delivered May 2026",
-      active: true,
-      description:
-        "A second cut focused on clear sequencing, crisp pacing, and mobile-friendly viewing.",
-      technologies: ["Video edit", "Mobile-first", "Campaign asset"],
-      links: [
-        {
-          type: "Drive",
-          href: "https://drive.google.com/file/d/1elSs9fG6f4vwGtJGNSai0R0Eo5qFq0By/view",
-          icon: <Icons.googleDrive className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://drive.google.com/file/d/1elSs9fG6f4vwGtJGNSai0R0Eo5qFq0By/view",
-    },
-    {
-      title: "MyStableCorp.com - Social Edit 03",
-      href: "https://mystablecorp.com",
-      dates: "Delivered May 2026",
-      active: true,
-      description:
-        "A polished third sample from the same delivery batch, shaped for quick stakeholder approval.",
-      technologies: ["Creative delivery", "Social media", "Review-ready"],
-      links: [
-        {
-          type: "Drive",
-          href: "https://drive.google.com/file/d/1xIPnXmKOebLTlmPEXT4W2EVvcSWQxH7G/view",
-          icon: <Icons.googleDrive className="size-3" />,
-        },
-      ],
-      image: "",
-      video:
-        "https://drive.google.com/file/d/1xIPnXmKOebLTlmPEXT4W2EVvcSWQxH7G/view",
-    },
-    {
-      title: "Cole Hill Capital",
-      href: "https://www.instagram.com/colehillcapital",
-      dates: "Ongoing",
-      active: true,
-      description:
-        "Social presence and content reference for finance-focused brand communication.",
-      technologies: ["Instagram", "Brand presence", "Finance content"],
-      links: [
-        {
-          type: "Instagram",
-          href: "https://www.instagram.com/colehillcapital",
-          icon: <Instagram className="size-3" />,
-        },
-      ],
-      image: "/unicronSpace.png",
-      video: "",
-    },
-    {
-      title: "SAT Groups",
-      href: "",
       dates: "2025 - 2026",
-      active: false,
+      active: true,
       description:
         "Digital product and creative support for a client-facing operations experience.",
       technologies: ["App support", "Web assets", "Client delivery"],
       links: [],
-      image: "/satgroups.png",
+      image: "/mystablecorp.png",
       video: "",
     },
     {
