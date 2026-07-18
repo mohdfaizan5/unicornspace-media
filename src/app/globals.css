@@ -120,6 +120,20 @@
     @apply bg-background text-foreground;
   }
 
+  .logo-marquee {
+    animation: logo-marquee 18s linear infinite;
+  }
+
+  @keyframes logo-marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-33.333%);
+    }
+  }
+
   /* Shiki dual theme support */
   .shiki,
   .shiki span {
