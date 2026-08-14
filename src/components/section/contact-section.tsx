@@ -47,6 +47,13 @@ export default function ContactSection() {
             >
               {DATA.contact.email}
             </Link>
+            , or call{" "}
+            <Link
+              href={DATA.contact.social.phone.url}
+              className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {DATA.contact.tel}
+            </Link>
           </span>
         </div>
       </div>

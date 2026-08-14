@@ -31,12 +31,18 @@ export const DATA = {
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
     email: "media.unicornspace@gmail.com",
-    tel: "",
+    tel: "+91 79 7545 4296",
     social: {
       email: {
         name: "Email",
         url: "mailto:media.unicornspace@gmail.com",
         icon: Icons.email,
+        navbar: true,
+      },
+      phone: {
+        name: "Phone",
+        url: "tel:+917975454296",
+        icon: Icons.phone,
         navbar: true,
       },
     },

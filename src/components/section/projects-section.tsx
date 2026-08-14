@@ -31,7 +31,7 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 px-1">
           {DATA.projects.map((project, id) => {
             const hasHref = project.href.length > 0;
             const body = (
