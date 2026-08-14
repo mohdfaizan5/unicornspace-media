@@ -96,6 +96,30 @@ export const DATA = {
       description:
         "An on-the-ground event recap, re-edited for crisp pacing and mobile-first viewing.",
     },
+    // {
+    //   title: "Berlin — Day One",
+    //   client: "StableCorp",
+    //   href: "https://mystablecorp.com",
+    //   dates: "May 2026",
+    //   tags: ["Event recap", "Travel edit"],
+    //   src: "https://res.cloudinary.com/izj4khik/video/upload/q_auto/v1784401444/berlin_trip_day_1_stablecorpwfp-reedited_kinbes.mp4",
+    //   poster:
+    //     "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401444/berlin_trip_day_1_stablecorpwfp-reedited_kinbes.jpg",
+    //   description:
+    //     "An on-the-ground event recap, re-edited for crisp pacing and mobile-first viewing.",
+    // },
+    {
+      title: "Promo Video ",
+      client: "StableCorp",
+      href: "https://mystablecorp.com",
+      dates: "Aug 2026",
+      tags: ["Promo", "Motion graphics"],
+      src: "https://res.cloudinary.com/izj4khik/video/upload/v1786691895/stable_Corp_promo_ad_-2_final_2_f7cfbl.mp4",
+      poster:
+        "https://res.cloudinary.com/izj4khik/video/upload/so_1,q_auto/v1784401444/berlin_trip_day_1_stablecorpwfp-reedited_kinbes.jpg",
+      description:
+        "A short, punchy promo video built to highlight the brand's value proposition and key features.",
+    },
   ],
   work: [
     {
