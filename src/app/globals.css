@@ -256,13 +256,27 @@
     animation-play-state: paused;
   }
 
+  .beam-dash {
+    stroke-dasharray: 0.16 0.84;
+    animation: beam-dash 2.8s linear infinite;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll var(--marquee-duration) linear infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
 
     .logo-marquee,
-    .animate-ping {
+    .animate-ping,
+    .beam-dash {
+      animation: none;
+    }
+
+    .marquee-track {
       animation: none;
     }
   }
@@ -274,6 +288,18 @@
 
     100% {
       transform: translateX(-33.333%);
+    }
+  }
+
+  @keyframes beam-dash {
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap)));
     }
   }
 

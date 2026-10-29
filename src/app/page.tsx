@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import ContactSection from "@/components/section/contact-section";
 import ProjectsSection from "@/components/section/projects-section";
-import ShowreelSection from "@/components/section/showreel-section";
+// The original grid-based ShowreelSection is retained in its component file for reuse.
+import ShowreelMarqueeSection from "@/components/section/showreel-marquee-section";
 import CompaniesCarousal from "@/components/section/companies-carousal";
+import ServicesSection from "@/components/section/services-section";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
@@ -99,8 +101,12 @@ export default function Page() {
         </div>
       </section>
       <CompaniesCarousal />
+      <BlurFade delay={BLUR_FADE_DELAY * 10}>
+        <ServicesSection />
+      </BlurFade>
       <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <ShowreelSection />
+        {/* <ShowreelSection /> */}
+        <ShowreelMarqueeSection />
       </BlurFade>
       <BlurFade delay={BLUR_FADE_DELAY * 12}>
         <ProjectsSection />

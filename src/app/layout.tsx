@@ -73,6 +73,8 @@ export default function RootLayout({
                 className="h-full w-full"
                 squareSize={2}
                 gridGap={2}
+                color="#c9353f"
+                maxOpacity={0.26}
                 style={{
                   maskImage: "linear-gradient(to bottom, black, transparent)",
                   WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
