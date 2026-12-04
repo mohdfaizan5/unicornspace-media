@@ -1,11 +1,25 @@
 {
-  "version": 1,
   "skills": {
     "apple-design": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "4752d2d4207173cf812960e8c1308103aab1786a4919e571d6722653f56b9696",
       "skillPath": "skills/apple-design/SKILL.md",
-      "computedHash": "8b94db67cb9edaad5f1501010804caa610131f1d2dfda0a27664b2e858deade3"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "coss": {
+      "commit": "9006ea234743347177a54e624376c1ca5989cc78",
+      "computedHash": "b8ce9e8aa0db086eaf21aee001726cb129f9927267b1bf6e1e688dfbb4fb9b6f",
+      "skillPath": "apps/ui/skills/coss/SKILL.md",
+      "source": "cosscom/ui",
+      "sourceType": "github"
+    },
+    "coss-particles": {
+      "commit": "9006ea234743347177a54e624376c1ca5989cc78",
+      "computedHash": "d8dc7fa3991fc7d62d7f47dc1535091388f33ee282915ba46d7bef517c80ecef",
+      "skillPath": "apps/ui/skills/coss-particles/SKILL.md",
+      "source": "cosscom/ui",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

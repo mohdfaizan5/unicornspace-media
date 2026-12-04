@@ -420,3 +420,32 @@
   }
 
 }
+
+/* Rich text editor (editorcn) animations */
+@theme inline {
+  --animate-rte-bubble-pop-in: rte-bubble-pop-in 180ms ease-out forwards;
+  --animate-rte-toolbar-fade: rte-toolbar-fade linear both;
+}
+
+@keyframes rte-bubble-pop-in {
+  from { opacity: 0; transform: scale(0.98) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rte-toolbar-fade {
+  from { --rte-toolbar-fade-start: 0px; --rte-toolbar-fade-end: 1.5rem; }
+  10%, 90% { --rte-toolbar-fade-start: 1.5rem; --rte-toolbar-fade-end: 1.5rem; }
+  to { --rte-toolbar-fade-start: 1.5rem; --rte-toolbar-fade-end: 0px; }
+}
+
+@property --rte-toolbar-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --rte-toolbar-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@theme inline {
+  --animate-ext-pop-in: ext-pop-in 150ms ease-out;
+}
+
+@keyframes ext-pop-in {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}

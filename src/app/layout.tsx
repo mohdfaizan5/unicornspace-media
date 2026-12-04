@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { SiteChrome } from "@/features/studio/components/site-chrome";
 
 const interHeading = Inter({subsets:['latin'],variable:'--font-heading'});
 
@@ -68,23 +69,26 @@ export default function RootLayout({
         //  enableSystem
          >
           <TooltipProvider delay={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                color="#c9353f"
-                maxOpacity={0.26}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <SiteChrome
+              backdrop={
+                <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+                  <FlickeringGrid
+                    className="h-full w-full"
+                    squareSize={2}
+                    gridGap={2}
+                    color="#c9353f"
+                    maxOpacity={0.26}
+                    style={{
+                      maskImage: "linear-gradient(to bottom, black, transparent)",
+                      WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+                    }}
+                  />
+                </div>
+              }
+              dock={<Navbar />}
+            >
               {children}
-            </div>
-            <Navbar />
+            </SiteChrome>
           </TooltipProvider>
         </ThemeProvider>
       </body>
