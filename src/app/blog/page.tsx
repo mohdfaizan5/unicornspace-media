@@ -4,23 +4,25 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { paginate, normalizePage } from "@/lib/pagination";
 import { ChevronRight } from "lucide-react";
+import { getNotionArticles } from "@/lib/notion";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Thoughts on software development, life, and more.",
+  title: "Education",
+  description: "Practical ideas, stories, and creative resources.",
   openGraph: {
-    title: "Blog",
-    description: "Thoughts on software development, life, and more.",
+    title: "Education",
+    description: "Practical ideas, stories, and creative resources.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog",
-    description: "Thoughts on software development, life, and more.",
+    title: "Education",
+    description: "Practical ideas, stories, and creative resources.",
   },
 };
 
 const PAGE_SIZE = 5;
 const BLUR_FADE_DELAY = 0.04;
+export const revalidate = 300;
 
 export default async function BlogPage({
   searchParams,
@@ -29,7 +31,16 @@ export default async function BlogPage({
 }) {
   const { page: pageParam } = await searchParams;
 
-  const posts = allPosts;
+  const notionPosts = await getNotionArticles();
+  const posts = notionPosts?.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    publishedAt: post.publishedAt,
+  })) ?? allPosts.map((post) => ({
+    slug: post._meta.path.replace(/\.mdx$/, ""),
+    title: post.title,
+    publishedAt: post.publishedAt,
+  }));
   const sortedPosts = [...posts].sort((a, b) => {
     if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
       return -1;
@@ -47,9 +58,9 @@ export default async function BlogPage({
   return (
     <section id="blog">
       <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-2">Education <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
         <p className="text-sm text-muted-foreground mb-8">
-          My thoughts on software development, life, and more.
+          Practical ideas, stories, and creative resources.
         </p>
       </BlurFade>
 
@@ -58,7 +69,7 @@ export default async function BlogPage({
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
             <div className="flex flex-col gap-5">
               {paginatedPosts.map((post, id) => {
-                const slug = post._meta.path.replace(/\.mdx$/, "");
+                const slug = post.slug;
                 const indexNumber = (pagination.page - 1) * PAGE_SIZE + id + 1;
                 return (
                   <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={slug}>

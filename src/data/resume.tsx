@@ -1,6 +1,7 @@
 import { Icons } from "@/components/icons";
 import {
   Captions,
+  BookOpen,
   Clapperboard,
   HomeIcon,
   Megaphone,
@@ -28,7 +29,10 @@ export const DATA = {
     { name: "Campaign creative", icon: Megaphone },
     { name: "Visual direction", icon: Palette },
   ],
-  navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
+  navbar: [
+    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/blog", icon: BookOpen, label: "Education" },
+  ],
   contact: {
     email: "media.unicornspace@gmail.com",
     tel: "+91 79 7545 4296",

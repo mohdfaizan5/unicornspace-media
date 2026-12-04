@@ -7,6 +7,10 @@ import { MDXContent } from "@content-collections/mdx/react";
 import { mdxComponents } from "@/mdx-components";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { NotionBlocks } from "@/components/notion-blocks";
+import { getNotionArticle } from "@/lib/notion";
+
+export const revalidate = 300;
 
 function getSortedPosts() {
   return [...allPosts].sort((a, b) => {
@@ -31,6 +35,22 @@ export async function generateMetadata({
   }>;
 }): Promise<Metadata | undefined> {
   const { slug } = await params;
+  const notionPost = await getNotionArticle(slug);
+
+  if (notionPost) {
+    return {
+      title: notionPost.title,
+      description: notionPost.summary,
+      openGraph: {
+        title: notionPost.title,
+        description: notionPost.summary,
+        type: "article",
+        publishedTime: notionPost.publishedAt,
+        url: `${DATA.url}/blog/${slug}`,
+        ...(notionPost.coverUrl && { images: [{ url: notionPost.coverUrl }] }),
+      },
+    };
+  }
   const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
 
   if (!post) {
@@ -80,6 +100,27 @@ export default async function Blog({
   }>;
 }) {
   const { slug } = await params;
+  const notionPost = await getNotionArticle(slug);
+
+  if (notionPost) {
+    return (
+      <section id="blog">
+        <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group" aria-label="Back to Education">
+          <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
+          Back to Education
+        </Link>
+        <div className="flex flex-col gap-4">
+          <h1 className="title font-semibold text-3xl md:text-4xl tracking-tighter leading-tight">{notionPost.title}</h1>
+          <p className="text-sm text-muted-foreground">{formatDate(notionPost.publishedAt)}</p>
+        </div>
+        {notionPost.coverUrl && <img src={notionPost.coverUrl} alt="" className="mt-6 aspect-[2/1] w-full rounded-xl object-cover" />}
+        <div className="my-6 flex w-full items-center"><div className="flex-1 h-px bg-border" /></div>
+        <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+          <NotionBlocks blocks={notionPost.blocks} />
+        </article>
+      </section>
+    );
+  }
   const sortedPosts = getSortedPosts();
   const currentIndex = sortedPosts.findIndex(
     (p) => p._meta.path.replace(/\.mdx$/, "") === slug
