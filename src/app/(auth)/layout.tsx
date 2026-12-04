@@ -7,4 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <AuthFrame>{children}</AuthFram
+  return <AuthFrame>{children}</AuthFrame>;
+}

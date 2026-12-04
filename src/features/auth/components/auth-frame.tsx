@@ -10,7 +10,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4">
       <Link className="font-semibold text-lg tracking-tight" href="/">
-        Unicorn Studio
+        Unicorn Space Media
       </Link>
       <div className="w-full max-w-sm">{hydrated ? children : <LoadingScreen />}</div>
     </main>

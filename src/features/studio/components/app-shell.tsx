@@ -165,7 +165,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <SidebarHeader>
           <Link className="px-2 py-1 font-semibold text-foreground tracking-tight" href="/dashboard">
-            Unicorn Studio
+            Unicorn Space Media
           </Link>
         </SidebarHeader>
         <SidebarContent>

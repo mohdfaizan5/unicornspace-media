@@ -3,7 +3,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import { StudioGate } from "@/features/studio/components/studio-gate";
 
 export const metadata: Metadata = {
-  title: { default: "Studio", template: "%s | Unicorn Studio" },
+  title: { default: "Studio", template: "%s | Unicorn Space Media" },
   robots: { index: false, follow: false },
 };
 
